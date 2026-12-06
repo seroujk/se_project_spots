@@ -1,6 +1,5 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
@@ -11,6 +10,7 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "main.js",
     publicPath: "",
+    clean: true,
   },
 
   mode: "development",
@@ -56,7 +56,6 @@ module.exports = {
       template: "./src/index.html",
       favicon: "./src/images/favicon.ico",
     }),
-    new CleanWebpackPlugin(),
     new MiniCssExtractPlugin(),
   ],
 };
